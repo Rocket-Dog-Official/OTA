@@ -1,24 +1,14 @@
 {
   "response": [
     {
-      "maintainer": "Rocket Dog",
-      "currently_maintained": true,
-      "oem": "Motorola",
-      "device": "moto g stylus - 2025",
       "filename": "Synkaeon-17.0-20261229-mona-1.0-Official.zip",
-      "download": "https://pixeldrain.com/api/file/Ajjueoxw?download",
-      "timestamp": 1798540293,
-      "md5": "c86b44253548d416d66e66329f59be08",
-      "sha256": "2b7b0d3de978b12ee6fd680a426ba4232bccfd75de2fe774d2a45789f8afa8ff",
-      "size": 3366443111,
+      "download": "https://pixeldrain.com/api/file/aNVNKgiZ?download",
+      "timestamp": 1798572887,
+      "md5": "21c820df238792c5ba99c73ab010fa00",
+      "sha256": "90f9696631939e9ccc264488cb2bb86e8060a25190291f86a3fb16c7abd12ad6",
+      "size": 3371264005,
       "version": "1.0",
-      "buildtype": "user",
-      "forum": "https://xdaforums.com/t/rom-17-qpr2-mona-official-synkaeon-1-0-12-28-26.4815539/",
-      "firmware": "",
-      "paypal": "",
-      "github": "Rocket-Dog-Official",
-      "initial_installation_images": [],
-      "extra_images": []
+      "buildtype": "user"
     }
   ]
 }
