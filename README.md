@@ -45,6 +45,34 @@ Every build generates it as `out/target/product/<codename>/<codename>.json`: cop
 Synkaeon 1.0 reads the maintainer and links from `builds`, so the 1.0 files still carry them. The next build of a device replaces its file with the short one.
 
 ### Changelog ###
-`changelogs/<codename>.txt`
+`changelogs/<codename>.txt`, shown by the Updater as plain text, so no Markdown.
+```
+Synkaeon <version>, first official release
+
+Highlights:
+==============================
+- What's new in this version
+- Linux <kernel version> kernel
+
+Notes:
+==============================
+- Coming from another ROM: back up your files, then format data.
+- Firmware: included, or the version needed
+- Google Apps are included, do not flash GApps.
+- Known issues, if any
+- Report bugs with a log in https://t.me/SynkaeonChat
+
+Mirrors:
+==============================
+- <site>: <link>
+```
+
+`Mirrors` is optional: leave it out if there are none, and keep a maintainer's links if there are.
+
+### Picture ###
+`images/<codename>.webp`, the phone on a transparent background, under 150 KB. Add it once per device.
+
+### Pull requests ###
+One commit per release, titled `<codename>: Synkaeon <version> initial release` or `<codename>: Synkaeon <version> update`, with only the files of that device.
 
 The Telegram channel gets a post when a newer build with a download link is pushed.
