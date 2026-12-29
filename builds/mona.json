@@ -1,0 +1,24 @@
+{
+  "response": [
+    {
+      "maintainer": "Rocket Dog",
+      "currently_maintained": true,
+      "oem": "Motorola",
+      "device": "moto g stylus - 2025",
+      "filename": "Synkaeon-17.0-20261229-mona-1.0-Official.zip",
+      "download": "https://pixeldrain.com/api/file/Ajjueoxw?download",
+      "timestamp": 1798540293,
+      "md5": "c86b44253548d416d66e66329f59be08",
+      "sha256": "2b7b0d3de978b12ee6fd680a426ba4232bccfd75de2fe774d2a45789f8afa8ff",
+      "size": 3366443111,
+      "version": "1.0",
+      "buildtype": "user",
+      "forum": "",
+      "firmware": "",
+      "paypal": "",
+      "github": "Rocket-Dog-Official",
+      "initial_installation_images": [],
+      "extra_images": []
+    }
+  ]
+}
