@@ -1,0 +1,27 @@
+name: Update the website
+
+on:
+  push:
+    branches: [cnb]
+    paths: ['devices/**', 'builds/**', 'changelogs/**']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: notify-site
+
+jobs:
+  notify:
+    if: github.repository == 'Synkaeon/OTA'
+    runs-on: ubuntu-latest
+    steps:
+      # The token only needs to run workflows (Actions: read and write) on the website repository.
+      - name: Deploy the website
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::SITE_DISPATCH_TOKEN is not set, the website updates within six hours instead"
+            exit 0
+          fi
+          gh workflow run deploy.yml -R Synkaeon/Synkaeon.github.io --ref main
