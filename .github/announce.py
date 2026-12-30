@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Announces new builds in the Telegram channel. Pass --test builds/<device>.json for a test post."""
-import colorsys, html, json, math, os, random, re, subprocess, sys, textwrap, urllib.error, urllib.request, uuid
+"""Announces new builds on Telegram and Discord. Pass --test and a codename for a test
+post, or --post and a codename to post its current build again. "all" takes every device."""
+import colorsys, glob, html, json, math, os, random, re, subprocess, sys, textwrap, urllib.error, urllib.request, uuid
 from datetime import datetime, timezone
 from io import BytesIO
 
@@ -166,6 +167,57 @@ def banner(b, codename):
         return video.read()
 
 
+def send(where, url, fields, name, file, kind, content):
+    """Posts the fields and one file. Returns whether it worked."""
+    edge = uuid.uuid4().hex
+    body = b"".join(f'--{edge}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+                    for k, v in fields.items())
+    body += (f'--{edge}\r\nContent-Disposition: form-data; name="{name}"; filename="{file}"\r\n'
+             f'Content-Type: {kind}\r\n\r\n').encode() + content + f"\r\n--{edge}--\r\n".encode()
+    # Discord turns away the default user agent of Python.
+    request = urllib.request.Request(url, body, {"Content-Type": f"multipart/form-data; boundary={edge}",
+                                                 "User-Agent": "Synkaeon-OTA (https://github.com/Synkaeon/OTA, 1.0)"})
+    try:
+        urllib.request.urlopen(request, timeout=60).read()
+    except urllib.error.HTTPError as error:
+        print(f"::error::{where} refused the post: {error.read().decode(errors='replace')}")
+        return False
+    except OSError as error:
+        # Without the address, it holds the token.
+        print(f"::error::Could not reach {where}: {type(error).__name__}")
+        return False
+    print("Posted on", where)
+    return True
+
+
+def discord(b, codename, android, date, apps, rows, test):
+    """The same post as an embed. Webhooks can't have buttons, so the links are in the text."""
+    # Embeds don't play videos, but they do play GIFs.
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "banner.mp4", "-vf",
+                    "fps=20,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=256[p];"
+                    "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", "banner.gif"], check=True)
+    with open("banner.gif", "rb") as gif:
+        content = gif.read()
+    text = lambda key: re.sub(r"([\\*_`~|\[\]<>])", r"\\\1", str(b.get(key) or ""))
+    links = [button for row in rows for button in row if button["url"] != CHAT]
+    embed = {
+        "title": ("TEST, please ignore: " if test else "") + f'Synkaeon {b["version"]} for {b["oem"]} {b["device"]}'[:220],
+        "url": b["download"],
+        "description": " • ".join(f'[**{re.sub(r"[][]", "", button["text"])}**]({button["url"]})' for button in links),
+        "color": 0x9C92FF,
+        "fields": [{"name": "Android", "value": android or "-", "inline": True},
+                   {"name": "Build date", "value": f"{date:%Y/%m/%d}", "inline": True},
+                   {"name": "Size", "value": f'{int(b["size"]) / 2**30:.2f} GB', "inline": True},
+                   {"name": "Maintainer", "value": text("maintainer") or "-", "inline": True},
+                   {"name": "Codename", "value": codename, "inline": True}],
+        "image": {"url": "attachment://banner.gif"},
+        "footer": {"text": f"This build {apps}"},
+    }
+    payload = {"username": "Synkaeon", "embeds": [embed], "allowed_mentions": {"parse": []}}
+    return send("Discord", os.environ["DISCORD_WEBHOOK"].strip().split("?")[0] + "?wait=true",
+                {"payload_json": json.dumps(payload)}, "files[0]", "banner.gif", "image/gif", content)
+
+
 def announce(path, b, branch, test):
     codename = os.path.basename(path)[:-5]
     b = with_device(b, codename)
@@ -199,26 +251,38 @@ For {e("oem")} {e("device")}
     rows.append([{"text": "Join the chat", "url": CHAT}])
     fields = {"chat_id": os.environ["TELEGRAM_CHAT"], "caption": caption, "parse_mode": "HTML",
               "reply_markup": json.dumps({"inline_keyboard": rows})}
-    edge = uuid.uuid4().hex
-    body = b"".join(f'--{edge}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-                    for k, v in fields.items())
-    body += (f'--{edge}\r\nContent-Disposition: form-data; name="animation"; filename="banner.mp4"\r\n'
-             'Content-Type: video/mp4\r\n\r\n').encode() + banner(b, codename) + f"\r\n--{edge}--\r\n".encode()
-    api = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
-    request = urllib.request.Request(f'{api}/bot{os.environ["TELEGRAM_TOKEN"]}/sendAnimation', body,
-                                     {"Content-Type": f"multipart/form-data; boundary={edge}"})
-    try:
-        urllib.request.urlopen(request, timeout=60).read()
-    except urllib.error.HTTPError as error:
-        sys.exit(f"Telegram refused {codename}: {error.read().decode()}")
-    print("Posted", codename)
+    video = banner(b, codename)
+    where = os.environ.get("WHERE") or "both"
+    done = []
+    if where != "discord":
+        api = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
+        done.append(send("Telegram", f'{api}/bot{os.environ["TELEGRAM_TOKEN"]}/sendAnimation', fields,
+                         "animation", "banner.mp4", "video/mp4", video))
+    if where != "telegram":
+        if os.environ.get("DISCORD_WEBHOOK"):
+            done.append(discord(b, codename, android, date, apps, rows, test))
+        else:
+            print("::warning::DISCORD_WEBHOOK is not set, so nothing was posted on Discord")
+    return all(done)
 
 
 def main():
     branch = os.environ.get("GITHUB_REF_NAME", "cnb")
-    if sys.argv[1:2] == ["--test"]:
-        path = sys.argv[2]
-        return announce(path, load(open(path).read()) or SAMPLE, branch, True)
+    fine = True
+    if sys.argv[1:2] in (["--test"], ["--post"]):
+        test = sys.argv[1] == "--test"
+        every = sys.argv[2] == "all"
+        paths = sorted(glob.glob("builds/*.json")) if every else [f"builds/{sys.argv[2]}.json"]
+        builds = [(path, load(open(path).read())) for path in paths]
+        if test and not every:
+            builds = [(path, b or SAMPLE) for path, b in builds]
+        builds = [(path, b) for path, b in builds if b and b.get("download")]
+        if not builds:
+            sys.exit("No build to post")
+        # Oldest first, as they came out.
+        for path, b in sorted(builds, key=lambda build: int(build[1]["timestamp"])):
+            fine = announce(path, b, branch, test) and fine
+        return fine
     before = os.environ["BEFORE"]
     for path in git("diff", "--name-only", "--diff-filter=AM", before, "HEAD", "--", "builds/*.json").split():
         new = load(open(path).read())
@@ -231,9 +295,10 @@ def main():
             print("No download link yet in", path)
         # Only a newer build counts, or one that just got its download link.
         elif new and (int(new["timestamp"]) > int(old.get("timestamp") or 0) or not old.get("download")):
-            announce(path, new, branch, False)
+            fine = announce(path, new, branch, False) and fine
         else:
             print("No new build in", path)
+    return fine
 
 
-main()
+sys.exit(0 if main() else 1)

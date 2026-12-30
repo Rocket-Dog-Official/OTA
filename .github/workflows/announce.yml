@@ -1,4 +1,4 @@
-name: Announce new builds on Telegram
+name: Announce new builds
 
 on:
   push:
@@ -7,9 +7,18 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: Codename to send a test post for
+        description: Codename, or all for every device
         required: true
         default: marble
+      where:
+        description: Where to send it
+        type: choice
+        options: [discord, telegram, both]
+        default: discord
+      real:
+        description: Post it for real, not as a test
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,6 +29,9 @@ jobs:
     env:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      WHERE: ${{ inputs.where }}
+      MODE: ${{ inputs.real && '--post' || '--test' }}
       BEFORE: ${{ github.event.before }}
       DEVICE: ${{ inputs.device }}
     steps:
@@ -30,4 +42,4 @@ jobs:
       - if: github.event_name == 'push'
         run: /usr/bin/python3 .github/announce.py
       - if: github.event_name == 'workflow_dispatch'
-        run: /usr/bin/python3 .github/announce.py --test "builds/$DEVICE.json"
+        run: /usr/bin/python3 .github/announce.py "$MODE" "$DEVICE"
