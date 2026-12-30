@@ -1,24 +1,14 @@
 {
   "response": [
     {
-      "maintainer": "Joey",
-      "currently_maintained": true,
-      "oem": "Xiaomi",
-      "device": "Poco F5 / Redmi Note 12 Turbo",
-      "filename": "Synkaeon-17.0-20261228-marble-1.0-Official.zip",
-      "download": "https://pixeldrain.com/api/file/6jRp3Pwm?download",
-      "timestamp": 1798468804,
-      "md5": "45da95cd50847c671330a00f4d2e25cd",
-      "sha256": "f6f6cc52901638bd9f94c0a13e766daee50499a48900b183f08d9528bb8b3731",
-      "size": 3393181810,
+      "filename": "Synkaeon-17.0-20261230-marble-1.0-Official.zip",
+      "download": "https://pixeldrain.com/api/file/bF65GnsB?download",
+      "timestamp": 1798602453,
+      "md5": "f172858379d83910d0dd1e5b8bf39e63",
+      "sha256": "815a259f26bc1d1d855f907f9ec67082a0142c63eb268eb7cea970c42159683e",
+      "size": 3395966211,
       "version": "1.0",
-      "buildtype": "user",
-      "forum": "https://xdaforums.com/t/rom-17-qpr2-marble-official-synkaeon-1-0-12-28-26.4815443/",
-      "firmware": "https://xmfirmwareupdater.com/firmware/marble",
-      "paypal": "https://linktr.ee/joeyhuab",
-      "github": "joeyhuab",
-      "initial_installation_images": [],
-      "extra_images": []
+      "buildtype": "user"
     }
   ]
 }

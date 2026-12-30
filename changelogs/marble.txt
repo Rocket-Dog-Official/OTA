@@ -1,20 +1,38 @@
-Synkaeon 1.0, first official release
+Synkaeon 1.0, December 30 update
 
 Highlights:
 ==============================
-- Android 17 QPR2, based on LineageOS
-- Aeon Lab in Settings for all customization
-- New Synkaeon look, logo and boot animation
-- Update notifications show the changelog
-- See what's new in your build from the Updater
-- Bubble notifications: open apps in a bubble from their notification
-- Linux 6.6.166 kernel
+- Synk Lab is now called Aeon Lab, with new cards, tiles, sliders and pickers
+- New Android version page, turn it on in Aeon Lab > About
+- Animated Synkaeon banner on the plain Android version and About pages
+- Network traffic monitor: new styles with a preview
+- Island: progress ring, and equalizer bars that follow the music
+- Back gesture arrow style shortcut in Settings
+- Status bar: the HD calling icon is back
+- Quick Settings: better landscape layout, Dual Shade follows dark mode
+- Lock and unlock sounds work with the swipe lock screen
+- Trace is the new default boot animation
+- Popup notifications keep their card when blur is off
+- Lock screen island stays clear of the fingerprint icon
+- Tap your audio device on the audio sharing page to open Connected devices
+- Theme Store shows downloaded styles without a connection
+- Two SystemUI crashes fixed
+
+Device changes:
+==============================
+- Screen recording at up to 120 fps
 
 Notes:
 ==============================
+- Update from 1.0 with the Updater, your data is kept.
 - Coming from another ROM: back up your files, then format data.
 - Includes HyperOS 3 Global firmware (OS3.0.4.0.VMRMIXM).
 - Google Apps are included, do not flash GApps.
 - Auto brightness might still be wonky on the 6.6 kernel.
 - Hotspot uses one band at a time for now.
 - Report bugs with a log in https://t.me/SynkaeonChat
+
+Mirrors:
+==============================
+- PixelDrain: https://pixeldrain.com/u/bF65GnsB
+- FuckingFast: https://fuckingfast.net/6h2a87dcw591
