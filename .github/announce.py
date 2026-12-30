@@ -11,6 +11,7 @@ LOGO = "https://raw.githubusercontent.com/Synkaeon/.github/main/profile/Banner.s
 # The branch that lists the builds that were posted already.
 RECORD = "announced"
 CHAT = "https://t.me/SynkaeonChat"
+DOWNLOADS = "https://synkaeon.github.io/downloads/#"
 SAMPLE = {"oem": "Test", "device": "Test device", "version": "1.0", "size": 2 << 30, "timestamp": 1798459200,
           "filename": "Synkaeon-17.0-20261228-test-1.0-Official.zip", "download": CHAT, "maintainer": "Test"}
 
@@ -236,7 +237,7 @@ def discord(b, codename, android, date, apps, rows, test):
     links = [button for row in rows for button in row if button["url"] != CHAT]
     embed = {
         "title": ("TEST, please ignore: " if test else "") + f'Synkaeon {b["version"]} for {b["oem"]} {b["device"]}'[:220],
-        "url": b["download"],
+        "url": rows[0][0]["url"],
         "description": " • ".join(f'[**{re.sub(r"[][]", "", button["text"])}**]({button["url"]})' for button in links),
         "color": 0x9C92FF,
         "fields": [{"name": "Android", "value": android or "-", "inline": True},
@@ -272,7 +273,9 @@ For {e("oem")} {e("device")}
 <b>Note:</b> This build {apps}
 
 #Synkaeon #Android{android} {tag(b["oem"])} {tag(codename)}'''
-    rows = [[{"text": "Download", "url": b["download"]}]]
+    # The website only has the builds of cnb.
+    page = b["download"] if branch.endswith("vanilla") else DOWNLOADS + codename
+    rows = [[{"text": "Download", "url": page}]]
     if os.path.exists(f"changelogs/{codename}.txt"):
         # Link this exact version, so that old posts keep their own changelog.
         sha = git("rev-parse", "HEAD").strip()
