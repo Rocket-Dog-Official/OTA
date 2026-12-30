@@ -10,7 +10,7 @@
 **Known issues:** none
 
 - [ ] `builds/<codename>.json`: the file your build made, only `download` added
-- [ ] `devices/<codename>.json`: your name, links and the device name
+- [ ] `devices/<codename>.json`: your name, links, the device name and its `chat` if it has one
 - [ ] `changelogs/<codename>.txt`: plain text, no Markdown
 - [ ] `images/<codename>.webp`: transparent background, under 150 KB
 - [ ] One commit, on the latest `cnb`, built from the latest sources

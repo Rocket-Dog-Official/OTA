@@ -9,6 +9,7 @@
       "oem": "OEM",
       "device": "Device Name",
       "forum": "https://forum link",
+      "chat": "https://t.me/ link of the device's group",
       "firmware": "https://firmware link",
       "paypal": "https://donation link",
       "github": "GitHub Username",
@@ -23,7 +24,7 @@
 }
 ```
 
-`device` is the name without the OEM, such as `11T`. Write `POCO` and `REDMI` in capitals.
+`device` is the name without the OEM, such as `11T`. Write `POCO` and `REDMI` in capitals. `chat` is optional: posts link it next to the Synkaeon chat.
 
 ### Build info ###
 `builds/<codename>.json`, on `cnb` for builds with Google Apps and on `cnb-vanilla` for builds without.

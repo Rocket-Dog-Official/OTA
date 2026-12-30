@@ -286,6 +286,9 @@ For {e("oem")} {e("device")}
     if link("paypal"):
         rows.append([{"text": f'Support {b.get("maintainer") or "the maintainer"}', "url": b["paypal"]}])
     rows.append([{"text": "Join the chat", "url": CHAT}])
+    if link("chat"):
+        # The group of the device, next to the one for everyone.
+        rows[-1] = [{"text": f"{codename} chat", "url": b["chat"]}, {"text": "Synkaeon chat", "url": CHAT}]
     fields = {"chat_id": os.environ["TELEGRAM_CHAT"], "caption": caption, "parse_mode": "HTML",
               "reply_markup": json.dumps({"inline_keyboard": rows})}
     video = banner(b, codename)
