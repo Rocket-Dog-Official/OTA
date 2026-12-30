@@ -1,0 +1,39 @@
+name: Update donors
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-donors
+
+jobs:
+  update:
+    if: github.repository == 'Synkaeon/OTA'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cnb
+
+      - name: Fetch donors from Discord
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: "1586947876653768829"
+          # Empty takes every role named donor or donators, highest first.
+          DONOR_ROLES: ""
+          HIDDEN_ROLES: ""
+        run: python3 .github/update_donors.py
+
+      - name: Commit changes
+        run: |
+          git add donors.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "OTA: Update donors"
+          git pull --rebase origin cnb
+          git push origin HEAD:cnb
