@@ -49,4 +49,4 @@ Credits:
 Mirrors:
 ==============================
 - Google Drive: https://drive.google.com/uc?id=19alJZIJwfea7i-ZK6cBqBcIQutE5dho4&export=download
-- PixelDrain: https://pixeldrain.com/api/file/SyEAvGTg?download
+- PixelDrain: https://pixeldrain.com/u/SyEAvGTg
