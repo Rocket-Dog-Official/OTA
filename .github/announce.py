@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Announces new builds on Telegram and Discord. Pass --test and a codename for a test
 post, or --post and a codename to post its current build again. "all" takes every device."""
-import colorsys, glob, html, json, math, os, random, re, subprocess, sys, textwrap, urllib.error, urllib.request, uuid
+import base64, colorsys, glob, html, json, math, os, random, re, subprocess, sys, textwrap, time, urllib.error, urllib.request, uuid
 from datetime import datetime, timezone
 from io import BytesIO
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 LOGO = "https://raw.githubusercontent.com/Synkaeon/.github/main/profile/Banner.svg"
+# The branch that lists the builds that were posted already.
+RECORD = "announced"
 CHAT = "https://t.me/SynkaeonChat"
 SAMPLE = {"oem": "Test", "device": "Test device", "version": "1.0", "size": 2 << 30, "timestamp": 1798459200,
           "filename": "Synkaeon-17.0-20261228-test-1.0-Official.zip", "download": CHAT, "maintainer": "Test"}
@@ -25,6 +27,33 @@ def git(*args):
 
 def load(text):
     return (json.loads(text).get("response") or [None])[0]
+
+
+def announced(branch, path):
+    """The timestamp of the last build posted for a device, kept outside of the history of this branch."""
+    try:
+        return int(json.loads(git("show", f"origin/{RECORD}:{branch}/{os.path.basename(path)}"))["timestamp"])
+    except subprocess.CalledProcessError:
+        return 0
+
+
+def remember(branch, path, b):
+    """Writes down that a build was posted, so that it is never posted by itself again."""
+    if int(b["timestamp"]) <= announced(branch, path):
+        return True
+    url = f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{branch}/{os.path.basename(path)}"
+    text = json.dumps({"timestamp": int(b["timestamp"]), "filename": b["filename"]}, indent=2) + "\n"
+    for wait in (2, 5, 10):
+        old = subprocess.run(["gh", "api", f"{url}?ref={RECORD}", "-q", ".sha"], capture_output=True, text=True)
+        put = subprocess.run(["gh", "api", "-X", "PUT", url, "-f", f"branch={RECORD}", "-f", f"message={b['filename']}",
+                              "-f", "content=" + base64.b64encode(text.encode()).decode(),
+                              *(["-f", "sha=" + old.stdout.strip()] if old.returncode == 0 else [])],
+                             capture_output=True, text=True)
+        if put.returncode == 0:
+            return True
+        time.sleep(wait)
+    print(f"::error::Posted {b['filename']}, but could not write it down: {put.stderr.strip()}")
+    return False
 
 
 def with_device(b, codename):
@@ -263,6 +292,8 @@ For {e("oem")} {e("device")}
             done.append(discord(b, codename, android, date, apps, rows, test))
         else:
             print("::warning::DISCORD_WEBHOOK is not set, so nothing was posted on Discord")
+    if any(done) and not test:
+        done.append(remember(branch, path, b))
     return all(done)
 
 
@@ -283,21 +314,25 @@ def main():
         for path, b in sorted(builds, key=lambda build: int(build[1]["timestamp"])):
             fine = announce(path, b, branch, test) and fine
         return fine
-    before = os.environ["BEFORE"]
-    for path in git("diff", "--name-only", "--diff-filter=AM", before, "HEAD", "--", "builds/*.json").split():
-        new = load(open(path).read())
+    try:
+        git("rev-parse", "--verify", f"origin/{RECORD}")
+    except subprocess.CalledProcessError:
+        # Without the record every build would look new.
+        sys.exit(f"The {RECORD} branch is missing, so nothing was posted")
+    # Look at every build and not at the push itself, which a force push makes unreliable.
+    for path in sorted(glob.glob("builds/*.json")):
         try:
-            old = load(git("show", f"{before}:{path}"))
-        except subprocess.CalledProcessError:
-            old = None
-        old = old or {}
-        if new and not new.get("download"):
-            print("No download link yet in", path)
-        # Only a newer build counts, or one that just got its download link.
-        elif new and (int(new["timestamp"]) > int(old.get("timestamp") or 0) or not old.get("download")):
+            new = load(open(path).read())
+            if not new or int(new["timestamp"]) <= announced(branch, path):
+                continue
+            if not new.get("download"):
+                print("No download link yet in", path)
+                continue
             fine = announce(path, new, branch, False) and fine
-        else:
-            print("No new build in", path)
+        except (SystemExit, Exception) as error:
+            # One broken file must not hold back the other devices.
+            print(f"::error file={path}::{type(error).__name__}: {error}")
+            fine = False
     return fine
 
 
