@@ -42,7 +42,7 @@ Every build generates it as `out/target/product/<codename>/<codename>.json`: cop
   ]
 }
 ```
-Synkaeon 1.0 reads the maintainer and links from `builds`, so the 1.0 files still carry them. The next build of a device replaces its file with the short one.
+Some files from 1.0 also have the maintainer and links. Ignore that: new ones only have the lines above.
 
 ### Changelog ###
 `changelogs/<codename>.txt`, shown by the Updater as plain text, so no Markdown.
@@ -73,6 +73,13 @@ Mirrors:
 `images/<codename>.webp`, the phone on a transparent background, under 150 KB. Add it once per device.
 
 ### Pull requests ###
+| | New device | Update |
+|---|---|---|
+| `builds/<codename>.json` | the file your build made, plus `download` | the same, replacing the old one |
+| `changelogs/<codename>.txt` | yes | yes |
+| `devices/<codename>.json` | yes | only if a link or the maintainer changed |
+| `images/<codename>.webp` | yes | no |
+
 One commit per release, titled `<codename>: Synkaeon <version> initial release` or `<codename>: Synkaeon <version> update`, with only the files of that device.
 
 The Telegram channel gets a post when a newer build with a download link is pushed.
