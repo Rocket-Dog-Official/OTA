@@ -111,12 +111,17 @@ def layers(b, codename):
     lines = [(line.rstrip(" -"), "#F4F5FA") for line in textwrap.wrap(names[0], 18)[:2]]
     lines += [(name, "#9C92FF") for name in names[1:3]]
     size = min(76, int(1050 / max(len(line) for line, _ in lines)))
-    text, y = "", 338 + size // 2
-    for line, fill in lines[:3]:
+    by = codename + (f'  •  Maintained by {b["maintainer"]}' if b.get("maintainer") else "")
+    small = min(30, int(1150 / len(by)))
+    # Centered between the logo and the labels, whether the device has one name or three.
+    lines = lines[:3]
+    top, bottom = 222, 566
+    height = int(size * 1.12) * len(lines) + small + 6
+    text, y = "", (top + bottom - height) // 2 + int(size * 0.86)
+    for line, fill in lines:
         text += f'<text x="{LEFT}" y="{y}" font-size="{size}" font-weight="800" fill="{fill}">{html.escape(line)}</text>'
         y += int(size * 1.12)
-    by = codename + (f', by {b["maintainer"]}' if b.get("maintainer") else "")
-    text += f'<text x="{LEFT}" y="{y + 4}" font-size="30" font-weight="500" fill="#C9CBD8">{html.escape(by)}</text>'
+    text += f'<text x="{LEFT}" y="{y - int(size * 0.86) + small + 6}" font-size="{small}" font-weight="500" fill="#C9CBD8">{html.escape(by)}</text>'
     android = (re.search(r"-(\d+)(\.\d+)?-", b["filename"]) or [0, ""])[1]
     x = LEFT
     for label, solid in ((f'Synkaeon {b["version"]}', True), (f"Android {android}", False)):
@@ -263,7 +268,7 @@ For {e("oem")} {e("device")}
 <b>Synkaeon version:</b> {e("version")}
 <b>Size:</b> {int(b["size"]) / 2**30:.2f} GB
 <b>Filename:</b> {html.escape(b["filename"].removesuffix(".zip"))}
-
+{f"<b>Maintained by:</b> {e('maintainer')}" + chr(10) if b.get("maintainer") else ""}
 <b>Note:</b> This build {apps}
 
 #Synkaeon #Android{android} {tag(b["oem"])} {tag(codename)}'''
