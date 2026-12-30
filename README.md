@@ -23,6 +23,8 @@
 }
 ```
 
+`device` is the name without the OEM, such as `11T`. Write `POCO` and `REDMI` in capitals.
+
 ### Build info ###
 `builds/<codename>.json`, on `cnb` for builds with Google Apps and on `cnb-vanilla` for builds without.
 Every build generates it as `out/target/product/<codename>/<codename>.json`: copy it here, fill in `download` and push.
