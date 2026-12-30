@@ -21,7 +21,10 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
+
+# One at a time. A waiting run can be replaced, because each run looks at every build.
+concurrency: announce-${{ github.event_name }}-${{ github.ref_name }}
 
 jobs:
   announce:
@@ -32,11 +35,13 @@ jobs:
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
       WHERE: ${{ inputs.where }}
       MODE: ${{ inputs.real && '--post' || '--test' }}
-      BEFORE: ${{ github.event.before }}
+      GH_TOKEN: ${{ github.token }}
       DEVICE: ${{ inputs.device }}
     steps:
       - uses: actions/checkout@v4
         with:
+          # The newest state of the branch, in case this push was replaced meanwhile.
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg librsvg2-bin fonts-inter python3-pil
       - if: github.event_name == 'push'

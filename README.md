@@ -84,4 +84,4 @@ Mirrors:
 
 One commit per release, titled `<codename>: Synkaeon <version> initial release` or `<codename>: Synkaeon <version> update`, with only the files of that device.
 
-The Telegram channel gets a post when a newer build with a download link is pushed.
+Telegram and Discord get a post when a newer build with a download link is pushed. Each build is posted once: the `announced` branch lists what was posted, so fixing or force pushing an update does not post it again.
