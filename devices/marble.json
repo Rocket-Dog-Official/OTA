@@ -10,7 +10,18 @@
       "firmware": "https://xmfirmwareupdater.com/firmware/marble",
       "paypal": "https://linktr.ee/joeyhuab",
       "github": "joeyhuab",
-      "initial_installation_images": [],
+      "initial_installation_images": [
+        "boot.img",
+        "dtbo.img",
+        "vendor_boot.img",
+        "recovery.img"
+      ],
+      "image_links": {
+        "boot.img": "https://pixeldrain.com/u/L6B7nqAP",
+        "dtbo.img": "https://pixeldrain.com/u/mYMzhBzB",
+        "vendor_boot.img": "https://pixeldrain.com/u/XrPm6mH1",
+        "recovery.img": "https://pixeldrain.com/u/9SNUrT7J"
+      },
       "extra_images": []
     }
   ]

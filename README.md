@@ -16,6 +16,9 @@
       "initial_installation_images": [
         "img files to be flashed before sideloading Synkaeon's zip"
       ],
+      "image_links": {
+        "boot.img": "https://link of that image"
+      },
       "extra_images": [
         "Additional img files that can be flashed"
       ]
@@ -24,7 +27,7 @@
 }
 ```
 
-`device` is the name without the OEM, such as `11T`. Write `POCO` and `REDMI` in capitals. `chat` is optional: posts link it next to the Synkaeon chat.
+`device` is the name without the OEM, such as `11T`. Write `POCO` and `REDMI` in capitals. `image_links` is optional: the website links the images listed there in its Recovery tab. `chat` is optional: posts link it next to the Synkaeon chat.
 
 ### Build info ###
 `builds/<codename>.json`, on `cnb` for builds with Google Apps and on `cnb-vanilla` for builds without.

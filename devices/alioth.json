@@ -15,6 +15,11 @@
         "dtbo.img",
         "vendor_boot.img"
       ],
+      "image_links": {
+        "boot.img": "https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/boot.img",
+        "dtbo.img": "https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/dtbo.img",
+        "vendor_boot.img": "https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/vendor_boot.img"
+      },
       "extra_images": []
     }
   ]
