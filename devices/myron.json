@@ -9,7 +9,10 @@
       "firmware": "https://xmfirmwareupdater.com/firmware/myron",
       "paypal": "https://donate.null.sarl",
       "github": "NullCode1337",
-      "initial_installation_images": ["recovery"],
+      "initial_installation_images": ["recovery.img"],
+      "image_links": {
+        "recovery.img": "https://drive.google.com/uc?export=download&id=1QKQTGq_wjwZPbVE0BZ16AOeGd70gOxnl"
+      },
       "extra_images": []
     }
   ]
