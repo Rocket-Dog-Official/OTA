@@ -5,11 +5,11 @@
       "currently_maintained": true,
       "oem": "Xiaomi",
       "device": "POCO F8 Ultra / REDMI K90 Pro Max",
-      "forum": "",
+      "forum": "https://xdaforums.com/t/rom-official-17-qpr2-myron-synkaeon-1-0-for-redmi-k90-pro-max-poco-f8-ultra.4815939/",
       "firmware": "https://xmfirmwareupdater.com/firmware/myron",
       "paypal": "https://donate.null.sarl",
       "github": "NullCode1337",
-      "initial_installation_images": [],
+      "initial_installation_images": ["recovery"],
       "extra_images": []
     }
   ]
