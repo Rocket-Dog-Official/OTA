@@ -1,0 +1,32 @@
+Synkaeon 1.0, first official release
+
+Highlights:
+==============================
+- Android 17 QPR2, based on LineageOS, with the December 2026 security patch
+- Aeon Lab in Settings for all customization
+- New Synkaeon look, logo and boot animation
+- Back gesture can open recent apps
+- Linux 6.12.123 kernel, moved up from 6.1, built with Clang r639965
+- KernelSU Next 3.4.2, BORE scheduler and SSG I/O scheduler built in
+
+POCO F6 and REDMI Turbo 3:
+==============================
+- Blobs and firmware from HyperOS 4 (OS4.0.1.0.XNPEUXM)
+- Adreno 0800.77 GPU driver
+- Display, audio, video, Bluetooth and mobile data parts from SM8850
+- Dolby 3.14 that runs on the audio chip instead of the CPU
+- MIUI Camera 6.7
+- Rounded corners drawn by the display hardware, better HDR and Vulkan composition
+- Reworked light sensor for correct auto brightness
+- Own thermal engine and the Agmad Peridot app: thermal profiles, game mode, sound and high brightness
+- 480 Hz touch polling
+- Fixed weak vibration clicks and the IR blaster
+
+Full list of changes: https://github.com/ahmedtohamy1/changelog
+
+Notes:
+==============================
+- Coming from another ROM: back up your files, then format data.
+- HyperOS 4 firmware is included.
+- Google Apps are included, do not flash GApps.
+- Report bugs with a log in https://t.me/SynkaeonChat

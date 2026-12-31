@@ -1,0 +1,22 @@
+{
+  "response": [
+    {
+      "maintainer": "Ahmed Tohamy (Agmad)",
+      "currently_maintained": true,
+      "oem": "Xiaomi",
+      "device": "POCO F6 / REDMI Turbo 3",
+      "forum": "",
+      "firmware": "https://xmfirmwareupdater.com/firmware/peridot/",
+      "paypal": "https://PayPal.me/ahmedtohamy1",
+      "github": "ahmedtohamy1",
+      "initial_installation_images": [
+        "boot.img",
+        "dtbo.img",
+        "init_boot.img",
+        "vendor_boot.img",
+        "recovery.img"
+      ],
+      "extra_images": []
+    }
+  ]
+}
